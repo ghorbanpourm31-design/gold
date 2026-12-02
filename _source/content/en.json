@@ -36,22 +36,25 @@
     },
     "consent": {
       "title": "Cookie settings",
-      "noneTitle": "This website uses no cookies.",
-      "noneText": "We do not set cookies, do not use local storage and do not load analytics, marketing or other third-party services. There is therefore nothing you need to agree to. Should we add an optional service in the future, you will be asked for your consent here first, and optional services will stay off until you agree.",
-      "bannerText": "We would like to use optional services. They are only activated with your consent, which you can withdraw at any time under “Cookie settings” in the footer.",
+      "bannerTitle": "Your privacy matters to us.",
+      "bannerText": "We use necessary technologies so that our website works reliably. With your consent, we also use Google Analytics to understand how visitors use our website and how we can improve our services. You decide which optional technologies you allow. You can change or withdraw your choice at any time in the cookie settings.",
+      "footerNote": "Rejecting optional technologies does not affect your use of our website or your ability to contact ConsultAxis. Further information is available in our",
+      "noneTitle": "This website currently uses no cookies.",
+      "noneText": "We currently set no cookies, use no local storage and load no analytics, marketing or other third-party services. Once we use Google Analytics, you will be asked for your consent here first; without your consent it stays switched off.",
       "acceptAll": "Accept all",
       "rejectAll": "Reject all",
       "save": "Save selection",
       "settings": "Settings",
-      "necessary": "Strictly necessary",
-      "necessaryText": "Needed to deliver the website securely. These cannot be switched off.",
-      "statistics": "Statistics",
+      "necessary": "Necessary technologies",
+      "necessaryText": "Required for the basic functions and the security of our website.",
+      "statistics": "Analytics",
+      "statisticsText": "Google Analytics helps us analyse the use of our website statistically and improve our services.",
       "marketing": "Marketing",
       "external": "External media",
       "provider": "Provider",
       "location": "Processing location",
       "cookies": "Cookies",
-      "privacyLink": "Read the Privacy Policy",
+      "privacyLink": "Privacy Policy",
       "close": "Close"
     },
     "credits": {
@@ -497,49 +500,79 @@
     "about": {
       "meta": {
         "title": "About Us | ConsultAxis",
-        "description": "ConsultAxis stands for practical consulting with a view of the bigger picture: people, processes, sales and organisation working together."
+        "description": "ConsultAxis is a consulting company based in Germany: business consulting and real estate consulting with foresight and structure. Success Along Every Axis."
       },
       "hero": {
         "kicker": "About Us",
-        "title": "Business consulting with a view of the bigger picture.",
-        "lede": "We believe sustainable business development is achieved when people, processes, sales and organisation work together effectively."
+        "title": "Consulting with foresight. Solutions with structure.",
+        "lede": "We help businesses and private clients bring order to complex situations, recognise potential and make well-founded decisions."
       },
-      "story": {
-        "title": "A practical approach to consulting",
+      "who": {
+        "title": "Who we are",
         "paragraphs": [
-          "ConsultAxis stands for a practical approach to business consulting. We help businesses assess challenges in a structured way, review existing workflows and identify practical opportunities for improvement.",
-          "We see consulting as more than analysis. Our aim is to develop practical perspectives together with our clients and support sustainable improvements.",
-          "With Real Estate Consulting, we apply the same structured approach to property-related decisions of private and business clients."
+          "ConsultAxis is a consulting company based in Germany. We help businesses and private clients bring order to complex situations, recognise potential and make well-founded decisions.",
+          "Our approach combines commercial thinking with a structured, practical way of working. We look not only at individual challenges but at the connections behind them: from people, organisation and processes to sales, profitability and business development."
         ],
-        "message": "We analyse. We optimise. We help businesses grow."
+        "slogan": "Success Along Every Axis."
       },
-      "name": {
-        "title": "What our name stands for",
-        "text": "ConsultAxis represents the different axes of business success: people, sales, organisation, processes, profitability and business development. We look at each axis, and at how they interact."
+      "divisions": {
+        "title": "Two consulting divisions. One shared standard.",
+        "business": {
+          "title": "Business Consulting",
+          "text": "In Business Consulting, we work with small and medium-sized enterprises, service companies, retail and multi-site operations, hospitality, start-ups and internationally operating companies. The focus is on improving people and organisational structures, sales and revenue, documents and processes, and operational workflows and costs.",
+          "link": "Explore Business Consulting"
+        },
+        "realestate": {
+          "title": "Real Estate Consulting",
+          "text": "With our Real Estate Consulting, we support private owners, prospective buyers, investors and businesses with property-related questions. This includes market and location analyses, the structured review of property documents, checks for completeness and currency, economic assessments and the preparation of property decisions.",
+          "link": "Explore Real Estate Consulting"
+        }
+      },
+      "how": {
+        "title": "How we work",
+        "paragraphs": [
+          "Every engagement starts with understanding the individual situation. We listen, ask the right questions and analyse the information available. On that basis, we structure the fields of action, set out possible options and develop clear, traceable recommendations. Where agreed, we also support the next implementation steps.",
+          "We value clarity, reliability and a realistic view of what is achievable. We do not promise blanket success and do not recommend off-the-shelf measures. What matters is what fits the specific situation, the goals and the resources available."
+        ]
+      },
+      "vision": {
+        "title": "Our vision",
+        "paragraphs": [
+          "Our vision is to build ConsultAxis into a reliable consulting and development partner for businesses and private clients in Germany and beyond. We want to help people and organisations recognise opportunities, understand connections and shape their next steps with more clarity and structure.",
+          "In the long term, we aim to develop an international network of qualified specialists and cooperation partners, so that clients can draw on complementary expertise where needed. Transparency, quality and a clear definition of our own services remain the foundation of our work."
+        ]
       },
       "principles": {
-        "title": "What you can expect",
+        "title": "Our standards",
         "items": [
           {
             "title": "Practical",
-            "text": "Recommendations that fit your business and can be implemented with the resources you have."
+            "text": "Recommendations should be understandable and realistic to implement."
           },
           {
             "title": "Structured",
-            "text": "A clear process from the first conversation to the review of results, with objectives defined at the start."
+            "text": "We create an overview and make connections easy to follow."
           },
           {
-            "title": "Clear about limits",
-            "text": "We say what lies outside our scope. Legal advice, tax advice and other regulated services are provided only by authorised specialists."
+            "title": "Economical",
+            "text": "We weigh effort, benefit and the resources available."
+          },
+          {
+            "title": "Transparent",
+            "text": "We name possibilities as well as limits."
+          },
+          {
+            "title": "Responsible",
+            "text": "Legal, tax and other regulated services belong in the hands of appropriately qualified specialists."
           }
         ]
       },
       "cta": {
-        "hero": "Arrange an initial conversation",
+        "hero": "Get in touch",
         "close": {
-          "title": "Let’s get to know each other.",
-          "text": "An initial conversation is the simplest way to find out whether and how we can help your business or your property decision.",
-          "button": "Arrange an initial conversation"
+          "title": "Get to know ConsultAxis.",
+          "text": "We look forward to understanding your situation.",
+          "button": "Get in touch"
         }
       }
     },
@@ -669,7 +702,7 @@
           "other": "Other"
         },
         "honeypot": "Leave this field empty",
-        "privacy": "We use the information you provide to handle your enquiry and contact you about it. For further information about how we process personal data, the applicable legal bases, retention periods and your rights, please read our",
+        "privacy": "We use your details solely to handle your enquiry and to contact you. Depending on the content of your enquiry, the processing is carried out to take pre-contractual steps or on the basis of our legitimate interest in answering enquiries. Further information on the controller, recipients, retention periods and your data protection rights is available in our",
         "privacyLink": "Privacy Policy",
         "topicLegend": "Your property enquiry concerns",
         "topics": {

@@ -7,7 +7,7 @@
 </address>
 
 <h2>Vertreten durch</h2>
-<p>Geschäftsführung: {{company.managingDirectors}}</p>
+<p>Geschäftsführer: {{company.managingDirectors}}</p>
 
 <h2>Kontakt</h2>
 <dl class="dl">
@@ -21,11 +21,11 @@
   <dt>Registernummer</dt><dd>{{company.registerNumber}}</dd>
 </dl>
 
-<h2>Steuerliche Angaben</h2>
-<dl class="dl">
-  <dt>USt-IdNr. gemäß § 27a UStG</dt><dd>{{company.vatId}}</dd>
-  <dt>Wirtschafts-Identifikationsnummer</dt><dd>{{company.businessId}}</dd>
-</dl>
+{{#vat}}<h2>Umsatzsteuer-Identifikationsnummer</h2>
+<p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: {{company.vatId}}</p>{{/vat}}
+{{#businessId}}<h2>Wirtschafts-Identifikationsnummer</h2>
+<p>{{company.businessId}}</p>{{/businessId}}
+
 
 <h2>Verbraucherstreitbeilegung</h2>
 <p>{{todo:Nur ausfüllen, falls nach § 36 VSBG erforderlich (u. a. abhängig von der Zahl der Beschäftigten am 31.12. des Vorjahres und davon, ob Verbraucher angesprochen werden). Keinen Link zur eingestellten EU-Online-Streitbeilegungsplattform verwenden. Andernfalls Abschnitt entfernen.}}</p>

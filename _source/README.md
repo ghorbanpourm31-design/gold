@@ -91,6 +91,13 @@ server {
 server { server_name consultaxis.de consultaxis.me www.consultaxis.me; return 301 https://www.consultaxis.de$request_uri; }
 ```
 
+## Cloudflare: contact form, analytics, Search Console
+
+- **Contact form:** on Cloudflare the form posts to `/api/contact`, handled by `worker/index.js`. Enable Cloudflare Email Routing for consultaxis.de and verify `info@consultaxis.de` as destination (see `GROWTH-BRIEF-RESPONSE.md`). On a PHP host set `hosting.platform: 'php'` to use `/api/contact.php` instead.
+- **Google Analytics 4:** put the measurement ID in `site.config.mjs → analytics.ga4Id` and rebuild. The consent banner, the GA4 sections of the Privacy Policy and the Content-Security-Policy update automatically. Test builds: `CX_GA4_ID=G-XXXX npm run build`.
+- **Search Console:** prefer DNS verification in Cloudflare; for the HTML tag method set `googleSiteVerification`.
+- **Logo:** `content/brand/` holds the original; web sizes and icons are in `src/assets/img/brand/`.
+
 ## Design notes
 
 - Brand colours: Navy `#142B45`, Light Grey `#F4F5F6`, Champagne Gold `#B69A69`, White. Following the redesign brief, white and light grey carry the page; navy is for type, the primary button and small details; gold for fine lines, icons and small labels (as text only in the darker `#7A6238`, 5.3:1).

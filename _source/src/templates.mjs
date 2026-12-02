@@ -28,7 +28,8 @@ const address = (c) => {
   return `<address>${esc(co.name)}<br>${esc(co.street)}<br>${esc(co.postcode)} ${esc(co.city)}<br>${esc(co.country[c.lang] || '')}</address>`;
 };
 
-const brand = (c) => `<a class="brand" href="${c.url('home')}" aria-label="ConsultAxis, ${esc(c.t.ui.home)}">${mark()}<span class="brand__word">Consult<b>Axis</b></span></a>`;
+// The ConsultAxis logo (supplied by the company). Sizes are generated in src/assets/img/brand.
+const brand = (c, size = 'header') => `<a class="brand brand--${size}" href="${c.url('home')}" aria-label="ConsultAxis UG, ${esc(c.t.ui.home)}"><img src="/assets/img/brand/logo-${size === 'footer' ? 128 : 64}.webp" srcset="/assets/img/brand/logo-64.webp 140w, /assets/img/brand/logo-128.webp 280w, /assets/img/brand/logo-192.webp 420w" sizes="${size === 'footer' ? '210px' : '128px'}" width="${size === 'footer' ? 210 : 128}" height="${size === 'footer' ? 96 : 59}" alt="ConsultAxis UG, ${esc(c.t.ui.footer.tagline)}"></a>`;
 
 // ---------------------------------------------------------------- header / menu / footer
 function langSwitch(c, cls = 'lang') {
@@ -79,9 +80,10 @@ function footer(c) {
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        ${brand(c)}
+        ${brand(c, 'footer')}
         <p class="tagline">${esc(f.tagline)}</p>
         <a class="mail" href="mailto:${esc(c.config.company.email)}">${esc(c.config.company.email)}</a>
+        ${c.config.company.phone ? `<a class="mail" href="tel:${esc(c.config.company.phone.replace(/[^+\d]/g, ''))}">${esc(c.config.company.phone)}</a>` : ''}
         ${address(c)}
       </div>
       <div class="footer-col footer-col--wide">
@@ -117,10 +119,15 @@ export function layout(c, { title, description, body, robots, ogImage }) {
   const loc = c.config.languages.find((l) => l.code === c.lang).locale;
   const og = c.config.languages.filter((l) => l.code !== c.lang).map((l) => `<meta property="og:locale:alternate" content="${l.locale}">`).join('');
   const consentData = JSON.stringify(c.consentPayload());
+  const co = c.config.company;
   const ld = {
-    '@context': 'https://schema.org', '@type': 'Organization',
-    name: c.config.company.name, alternateName: c.config.company.brand, url: c.config.origin + '/',
-    email: c.config.company.email, slogan: c.t.ui.footer.tagline,
+    '@context': 'https://schema.org', '@type': 'ProfessionalService',
+    name: co.name, alternateName: co.brand, url: c.config.origin + '/',
+    logo: `${c.config.origin}/assets/img/brand/logo-192.webp`, image: `${c.config.origin}/assets/img/brand/og-image.jpg`,
+    email: co.email, slogan: c.t.ui.footer.tagline,
+    ...(co.phone ? { telephone: co.phone.replace(/\s+/g, ' ') } : {}),
+    ...(c.config.companyVerified && co.street ? { address: { '@type': 'PostalAddress', streetAddress: co.street, postalCode: co.postcode, addressLocality: co.city, addressCountry: 'DE' } } : {}),
+    areaServed: ['DE', 'Worldwide'], knowsLanguage: c.config.languages.map((l) => l.code),
   };
   return `<!doctype html>
 <html lang="${c.lang}">
@@ -140,7 +147,9 @@ ${alt}
 ${self ? `<meta property="og:url" content="${self}">` : ''}
 <meta property="og:locale" content="${loc}">${og}
 ${ogImage ? `<meta property="og:image" content="${ogImage}">\n<meta name="twitter:card" content="summary_large_image">` : '<meta name="twitter:card" content="summary">'}
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+${c.config.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(c.config.googleSiteVerification)}">` : ''}
 <link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${c.asset('/assets/css/site.css')}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
@@ -478,22 +487,38 @@ ${closing(c, p.cta)}`;
 
   about(c) {
     const p = c.t.pages.about;
+    const prose = (arr) => `<div class="prose">${arr.map((x) => `<p>${esc(x)}</p>`).join('')}</div>`;
+    const division = (k, d) => `<a class="panel-link panel-link--text" href="${c.url(k)}"><div class="panel-link__body"><h3>${esc(d.title)}</h3><p>${esc(d.text)}</p><span class="link-arrow">${esc(d.link)}${arrow(c)}</span></div></a>`;
     const body = `
 ${hero(c, { kicker: p.hero.kicker, title: p.hero.title, lede: p.hero.lede, slot: 'about-hero', crumbs: [['home', c.t.ui.home], ['about', c.t.ui.nav.about]], cta: p.cta })}
-<section class="section g-white" aria-labelledby="story-h">
+<section class="section g-white" aria-labelledby="who-h">
   <div class="wrap">
     <div class="split">
-      <div class="split__a"><h2 id="story-h">${esc(p.story.title)}</h2></div>
-      <div class="split__b"><div class="prose">${p.story.paragraphs.map((x) => `<p>${esc(x)}</p>`).join('')}</div></div>
+      <div class="split__a"><h2 id="who-h">${esc(p.who.title)}</h2></div>
+      <div class="split__b">${prose(p.who.paragraphs)}</div>
     </div>
-    <div class="statement-block"><p class="statement-block__label">ConsultAxis</p><p class="statement">${esc(p.story.message)}</p></div>
+    <div class="statement-block"><p class="statement-block__label">ConsultAxis</p><p class="statement">${esc(p.who.slogan)}</p></div>
   </div>
 </section>
-<section class="section g-grey" aria-labelledby="name-h">
+<section class="section g-grey" aria-labelledby="div-h">
+  <div class="wrap">
+    <div class="head"><h2 id="div-h">${esc(p.divisions.title)}</h2></div>
+    <div class="divisions">${division('business', p.divisions.business)}${division('realestate', p.divisions.realestate)}</div>
+  </div>
+</section>
+<section class="section g-white" aria-labelledby="how-h">
   <div class="wrap">
     <div class="split split--center">
-      <div class="split__a stack"><h2 id="name-h">${esc(p.name.title)}</h2><p class="prose">${esc(p.name.text)}</p></div>
+      <div class="split__a stack"><h2 id="how-h">${esc(p.how.title)}</h2>${prose(p.how.paragraphs)}</div>
       <div class="split__b">${axesDiagram(c)}</div>
+    </div>
+  </div>
+</section>
+<section class="section g-grey" aria-labelledby="vision-h">
+  <div class="wrap">
+    <div class="split">
+      <div class="split__a"><h2 id="vision-h">${esc(p.vision.title)}</h2></div>
+      <div class="split__b">${prose(p.vision.paragraphs)}</div>
     </div>
   </div>
 </section>
@@ -503,7 +528,6 @@ ${hero(c, { kicker: p.hero.kicker, title: p.hero.title, lede: p.hero.lede, slot:
     <dl class="defs">${p.principles.items.map((i) => `<div><dt>${esc(i.title)}</dt><dd>${esc(i.text)}</dd></div>`).join('')}</dl>
   </div>
 </section>
-${approach(c)}
 ${closing(c, p.cta)}`;
     return { body, ogSlot: 'about-hero', ...p.meta };
   },
@@ -573,7 +597,7 @@ ${closing(c, { area: 'partnership', close: { title: p.join.title, text: p.join.t
       </div>
     </div>
     <div class="contact-hero__form" id="form">
-      <form class="form-card" action="/api/contact.php" method="post" novalidate data-contact-form
+      <form class="form-card" action="${c.config.hosting.platform === 'php' ? '/api/contact.php' : '/api/contact'}" method="post" novalidate data-contact-form
         data-msg-name="${esc(f.errors.name)}" data-msg-email="${esc(f.errors.email)}" data-msg-message="${esc(f.errors.message)}"
         data-msg-sending="${esc(f.sending)}" data-msg-success="${esc(f.success)}" data-msg-error="${esc(f.error)}">
         <h2>${esc(f.title)}</h2>

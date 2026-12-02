@@ -50,17 +50,15 @@ export default {
 
   // Company facts. Empty strings are NOT published on marketing pages; the legal
   // pages show a marked placeholder instead, and `npm run check` lists every gap.
-  // The address, register and managing director below come from a public company listing
-  // (redesign brief, section 7). Until `companyVerified` is true they are shown on the legal
-  // pages highlighted as "to verify", and the address is not shown anywhere else.
-  // Set it to true only after checking a CURRENT official register extract (handelsregister.de).
-  companyVerified: false,
+  // Supplied and confirmed by ConsultAxis in the growth brief (December 2026).
+  // If set back to false, these fields show as "to verify" on the legal pages.
+  companyVerified: true,
   verifyFields: ['street', 'postcode', 'city', 'managingDirectors', 'registerCourt', 'registerNumber'],
   company: {
     name: 'ConsultAxis UG (haftungsbeschränkt)',
     brand: 'ConsultAxis',
     email: 'info@consultaxis.de',
-    phone: '', // e.g. '+49 69 1234567' once confirmed. Shown on the contact page only when set.
+    phone: '+49 1522 8387089',
     street: 'Dorfstraße 14',
     postcode: '34266',
     city: 'Niestetal',
@@ -68,21 +66,38 @@ export default {
     managingDirectors: 'Khalilullah Asra',
     registerCourt: 'Amtsgericht Kassel',
     registerNumber: 'HRB 19850',
-    vatId: '',
-    businessId: '',
+    vatId: '', // not supplied: the Imprint omits the line while empty
+    businessId: '', // not supplied: the Imprint omits the line while empty
   },
 
   // Hosting and processors. Fill in once the hosting contract is signed; the
   // privacy policy reads these values.
   hosting: {
-    provider: '', // e.g. 'Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen'
-    serverLocation: '', // e.g. 'Germany'
-    logRetentionDays: '', // e.g. '7'
+    // 'cloudflare': Cloudflare Workers serves the site and runs the contact form (_source/worker).
+    // 'php': an Apache/PHP host runs /api/contact.php instead.
+    platform: 'cloudflare',
+    provider: 'Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA',
+    serverLocation: { de: 'dem weltweiten Netzwerk von Cloudflare (Anfragen werden in der Regel im nächstgelegenen Rechenzentrum, für Besucher aus der EU meist in der EU, verarbeitet)', en: 'Cloudflare\'s global network (requests are normally handled in the nearest data centre, for visitors from the EU usually within the EU)' },
+    logRetentionDays: '', // confirm in the Cloudflare account (Workers logs / Logpush settings)
   },
   mail: {
     provider: '', // mailbox provider for info@consultaxis.de
     location: '',
   },
+
+  // Google Analytics 4 (growth brief, section 3). Leave ga4Id empty until the company has
+  // created the GA4 property under its own Google account. With an id, the consent banner
+  // appears on the first visit and GA4 loads only after "Analyse" consent (Consent Mode v2,
+  // basic implementation). Events sent: page_view, click_contact_email, click_phone,
+  // contact_form_start, contact_form_submit. Never form contents or personal data.
+  analytics: {
+    ga4Id: '', // e.g. 'G-ABC123XYZ9'
+    retentionMonths: 2, // must match the GA4 property setting (Admin > Data retention)
+  },
+
+  // Google Search Console (growth brief, section 4). DNS verification is preferred (in Cloudflare
+  // DNS); if the HTML-tag method is used instead, put only the content value here.
+  googleSiteVerification: '',
 
   // Consent management. Every optional (non-essential) service the site loads must be
   // registered here. While this list is empty the site sets no cookies and uses no
@@ -92,7 +107,7 @@ export default {
   //   location: 'Germany', purpose: { de: '...', en: '...' }, cookies: ['_pk_id (13 months)', '_pk_ses (30 minutes)'],
   //   src: '/assets/js/matomo-loader.js' }
   consent: {
-    version: '2026-11-05',
+    version: '2026-12-02',
     services: [],
   },
 };

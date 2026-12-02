@@ -36,22 +36,25 @@
     },
     "consent": {
       "title": "Cookie-Einstellungen",
-      "noneTitle": "Diese Website verwendet keine Cookies.",
-      "noneText": "Wir setzen keine Cookies, nutzen keinen lokalen Speicher und laden keine Analyse-, Marketing- oder sonstigen Drittanbieterdienste. Es gibt daher nichts, dem Sie zustimmen müssten. Sollten wir künftig einen optionalen Dienst einbinden, werden Sie hier zuerst um Ihre Einwilligung gebeten; optionale Dienste bleiben deaktiviert, bis Sie zustimmen.",
-      "bannerText": "Wir möchten optionale Dienste nutzen. Sie werden nur mit Ihrer Einwilligung aktiviert, die Sie jederzeit über „Cookie-Einstellungen“ im Fußbereich widerrufen können.",
+      "bannerTitle": "Ihre Privatsphäre ist uns wichtig.",
+      "bannerText": "Wir verwenden notwendige Technologien, damit unsere Website zuverlässig funktioniert. Mit Ihrer Einwilligung nutzen wir außerdem Google Analytics, um zu verstehen, wie Besucher unsere Website verwenden und wie wir unser Angebot verbessern können. Sie entscheiden selbst, welche optionalen Technologien Sie zulassen möchten. Ihre Auswahl können Sie jederzeit in den Cookie-Einstellungen ändern oder widerrufen.",
+      "footerNote": "Die Ablehnung optionaler Technologien hat keinen Einfluss auf die Nutzung unserer Website oder die Möglichkeit, ConsultAxis zu kontaktieren. Weitere Informationen finden Sie in unserer",
+      "noneTitle": "Diese Website verwendet derzeit keine Cookies.",
+      "noneText": "Wir setzen derzeit keine Cookies, nutzen keinen lokalen Speicher und laden keine Analyse-, Marketing- oder sonstigen Drittanbieterdienste. Sobald wir Google Analytics einsetzen, werden Sie hier zuerst um Ihre Einwilligung gebeten; ohne Ihre Zustimmung bleibt es deaktiviert.",
       "acceptAll": "Alle akzeptieren",
       "rejectAll": "Alle ablehnen",
       "save": "Auswahl speichern",
       "settings": "Einstellungen",
-      "necessary": "Unbedingt erforderlich",
-      "necessaryText": "Erforderlich, um die Website sicher bereitzustellen. Diese können nicht deaktiviert werden.",
-      "statistics": "Statistik",
+      "necessary": "Notwendige Technologien",
+      "necessaryText": "Erforderlich für grundlegende Funktionen und die Sicherheit unserer Website.",
+      "statistics": "Analyse",
+      "statisticsText": "Google Analytics hilft uns, die Nutzung unserer Website statistisch auszuwerten und unser Angebot zu verbessern.",
       "marketing": "Marketing",
       "external": "Externe Medien",
       "provider": "Anbieter",
       "location": "Verarbeitungsort",
       "cookies": "Cookies",
-      "privacyLink": "Zur Datenschutzerklärung",
+      "privacyLink": "Datenschutzerklärung",
       "close": "Schließen"
     },
     "credits": {
@@ -497,49 +500,79 @@
     "about": {
       "meta": {
         "title": "Über uns | ConsultAxis",
-        "description": "ConsultAxis steht für praxisnahe Beratung mit Blick auf das große Ganze: Menschen, Prozesse, Vertrieb und Organisation im Zusammenspiel."
+        "description": "ConsultAxis ist ein Beratungsunternehmen mit Sitz in Deutschland: Unternehmensberatung und Immobilienberatung mit Weitblick und Struktur. Erfolg entlang jeder Achse."
       },
       "hero": {
         "kicker": "Über uns",
-        "title": "Unternehmensberatung mit Blick auf das große Ganze.",
-        "lede": "Wir sind überzeugt: Nachhaltige Unternehmensentwicklung entsteht, wenn Menschen, Prozesse, Vertrieb und Organisation wirksam zusammenarbeiten."
+        "title": "Beratung mit Weitblick. Lösungen mit Struktur.",
+        "lede": "Wir unterstützen Unternehmen sowie private Kunden dabei, komplexe Ausgangssituationen zu ordnen, Potenziale zu erkennen und fundierte Entscheidungen zu treffen."
       },
-      "story": {
-        "title": "Ein praxisnaher Beratungsansatz",
+      "who": {
+        "title": "Wer wir sind",
         "paragraphs": [
-          "ConsultAxis steht für einen praxisnahen Ansatz in der Unternehmensberatung. Wir helfen Unternehmen, Herausforderungen strukturiert einzuordnen, bestehende Abläufe zu überprüfen und praktikable Verbesserungsmöglichkeiten zu erkennen.",
-          "Beratung ist für uns mehr als Analyse. Unser Ziel ist es, gemeinsam mit unseren Kunden tragfähige Perspektiven zu entwickeln und nachhaltige Verbesserungen zu begleiten.",
-          "Mit der Immobilienberatung übertragen wir denselben strukturierten Ansatz auf immobilienbezogene Entscheidungen privater und gewerblicher Kunden."
+          "ConsultAxis ist ein Beratungsunternehmen mit Sitz in Deutschland. Wir unterstützen Unternehmen sowie private Kunden dabei, komplexe Ausgangssituationen zu ordnen, Potenziale zu erkennen und fundierte Entscheidungen zu treffen.",
+          "Unser Ansatz verbindet wirtschaftliches Denken mit einer strukturierten und praxisnahen Arbeitsweise. Wir betrachten nicht nur einzelne Herausforderungen, sondern die Zusammenhänge dahinter: von Menschen, Organisation und Prozessen bis hin zu Vertrieb, Wirtschaftlichkeit und Geschäftsentwicklung."
         ],
-        "message": "Wir analysieren. Wir optimieren. Wir helfen Unternehmen zu wachsen."
+        "slogan": "Erfolg entlang jeder Achse."
       },
-      "name": {
-        "title": "Wofür unser Name steht",
-        "text": "ConsultAxis steht für die verschiedenen Achsen unternehmerischen Erfolgs: Personal, Vertrieb, Organisation, Prozesse, Wirtschaftlichkeit und Geschäftsentwicklung. Wir betrachten jede Achse für sich und in ihrem Zusammenspiel."
+      "divisions": {
+        "title": "Zwei Beratungsbereiche. Ein gemeinsamer Anspruch.",
+        "business": {
+          "title": "Unternehmensberatung",
+          "text": "In der Unternehmensberatung begleiten wir kleine und mittlere Unternehmen, Dienstleister, Handels- und Filialbetriebe, Gastronomie, Start-ups und international tätige Unternehmen. Im Mittelpunkt stehen die Optimierung von Personal- und Organisationsstrukturen, Vertrieb und Umsatz, Dokumenten und Prozessen sowie betrieblichen Abläufen und Kosten.",
+          "link": "Zur Unternehmensberatung"
+        },
+        "realestate": {
+          "title": "Immobilienberatung",
+          "text": "Mit unserer Immobilienberatung unterstützen wir private Eigentümer, Kaufinteressenten, Investoren und Unternehmen bei immobilienbezogenen Fragestellungen. Dazu gehören Markt- und Standortanalysen, die strukturierte Sichtung von Objektunterlagen, die Prüfung auf Vollständigkeit und Aktualität sowie wirtschaftliche Einschätzungen und die Vorbereitung von Immobilienentscheidungen.",
+          "link": "Zur Immobilienberatung"
+        }
+      },
+      "how": {
+        "title": "Wie wir arbeiten",
+        "paragraphs": [
+          "Jedes Anliegen beginnt mit dem Verständnis der individuellen Situation. Wir hören zu, stellen die richtigen Fragen und analysieren die verfügbaren Informationen. Darauf aufbauend strukturieren wir Handlungsfelder, zeigen mögliche Optionen auf und entwickeln nachvollziehbare Empfehlungen. Wo vereinbart, begleiten wir auch die nächsten Umsetzungsschritte.",
+          "Dabei legen wir Wert auf Klarheit, Verlässlichkeit und einen realistischen Blick auf das Machbare. Wir versprechen keine pauschalen Erfolge und empfehlen keine Maßnahmen von der Stange. Entscheidend ist, was zur jeweiligen Situation, den Zielen und den vorhandenen Ressourcen passt."
+        ]
+      },
+      "vision": {
+        "title": "Unsere Vision",
+        "paragraphs": [
+          "Unsere Vision ist es, ConsultAxis als verlässlichen Beratungs- und Entwicklungspartner für Unternehmen und private Kunden in Deutschland und darüber hinaus aufzubauen. Wir möchten Menschen und Organisationen dabei unterstützen, Chancen besser zu erkennen, Zusammenhänge zu verstehen und ihre nächsten Schritte mit mehr Klarheit und Struktur zu gestalten.",
+          "Langfristig möchten wir ein internationales Netzwerk aus qualifizierten Fach- und Kooperationspartnern entwickeln, damit Kunden bei Bedarf auf ergänzende Kompetenzen zugreifen können. Dabei bleiben Transparenz, Qualität und eine klare Abgrenzung unserer eigenen Leistungen die Grundlage unserer Arbeit."
+        ]
       },
       "principles": {
-        "title": "Was Sie erwarten können",
+        "title": "Unser Anspruch",
         "items": [
           {
             "title": "Praxisnah",
-            "text": "Empfehlungen, die zu Ihrem Unternehmen passen und sich mit den vorhandenen Ressourcen umsetzen lassen."
+            "text": "Empfehlungen sollen verständlich und realistisch umsetzbar sein."
           },
           {
             "title": "Strukturiert",
-            "text": "Ein klarer Ablauf vom ersten Gespräch bis zur Überprüfung der Ergebnisse, mit zu Beginn definierten Zielen."
+            "text": "Wir schaffen Übersicht und machen Zusammenhänge nachvollziehbar."
           },
           {
-            "title": "Klar in den Grenzen",
-            "text": "Wir benennen, was außerhalb unseres Leistungsumfangs liegt. Rechts- und Steuerberatung sowie andere regulierte Leistungen erbringen ausschließlich zugelassene Fachleute."
+            "title": "Wirtschaftlich",
+            "text": "Wir betrachten Aufwand, Nutzen und vorhandene Ressourcen."
+          },
+          {
+            "title": "Transparent",
+            "text": "Wir benennen Möglichkeiten ebenso wie Grenzen."
+          },
+          {
+            "title": "Verantwortungsvoll",
+            "text": "Rechtliche, steuerliche und andere regulierte Leistungen gehören in die Hände entsprechend qualifizierter Fachleute."
           }
         ]
       },
       "cta": {
-        "hero": "Erstes Gespräch vereinbaren",
+        "hero": "Kontakt aufnehmen",
         "close": {
-          "title": "Lernen wir uns kennen.",
-          "text": "Ein erstes Gespräch ist der einfachste Weg herauszufinden, ob und wie wir Ihrem Unternehmen oder Ihrer Immobilienentscheidung helfen können.",
-          "button": "Erstes Gespräch vereinbaren"
+          "title": "Lernen Sie ConsultAxis kennen.",
+          "text": "Wir freuen uns darauf, Ihr Anliegen zu verstehen.",
+          "button": "Kontakt aufnehmen"
         }
       }
     },
@@ -669,7 +702,7 @@
           "other": "Sonstiges"
         },
         "honeypot": "Dieses Feld bitte leer lassen",
-        "privacy": "Wir verwenden Ihre Angaben, um Ihre Anfrage zu bearbeiten und Sie dazu zu kontaktieren. Weitere Informationen zur Verarbeitung personenbezogener Daten, zu den Rechtsgrundlagen, Speicherfristen und Ihren Rechten finden Sie in unserer",
+        "privacy": "Wir verwenden Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage und zur Kontaktaufnahme. Je nach Inhalt Ihrer Anfrage erfolgt die Verarbeitung zur Durchführung vorvertraglicher Maßnahmen oder auf Grundlage unseres berechtigten Interesses an der Beantwortung von Anfragen. Weitere Informationen zu Verantwortlichem, Empfängern, Speicherdauer und Ihren Datenschutzrechten finden Sie in unserer",
         "privacyLink": "Datenschutzerklärung",
         "topicLegend": "Ihre Immobilienanfrage betrifft",
         "topics": {

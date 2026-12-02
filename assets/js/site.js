@@ -82,6 +82,7 @@
       return first;
     };
     let tried = false;
+    form.addEventListener('focusin', () => document.dispatchEvent(new CustomEvent('cx:track', { detail: { name: 'contact_form_start' } })), { once: true });
     const live = (e) => { if (tried && rules[e.target.name]) check(e.target.name); };
     form.addEventListener('input', live);
     form.addEventListener('change', live);
@@ -102,6 +103,7 @@
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) throw new Error(data.error || 'send failed');
         status.dataset.state = 'ok'; status.textContent = form.dataset.msgSuccess;
+        document.dispatchEvent(new CustomEvent('cx:track', { detail: { name: 'contact_form_submit', params: { form_area: form.elements.area ? form.elements.area.value || 'none' : 'none' } } }));
         form.reset(); stamp(); syncTopic(); tried = false;
       } catch (err) {
         status.dataset.state = 'error'; status.textContent = form.dataset.msgError;
@@ -114,7 +116,10 @@
   /* ======================================================================
      MOTION
      ====================================================================== */
+  // Visitors who ask their system to reduce motion still get motion, but gentler:
+  // a slower background without pointer tracking, and fade-only reveals (see site.css).
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SPEED = reduce ? 0.35 : 1;
 
   /* ---------- background: the "axis field" ----------
      A faint grid, gold axes through an origin point, pulses travelling outwards along
@@ -222,27 +227,27 @@
       // fade the field out behind the copy column so text keeps full contrast
       if (variant === 'hero' && w >= 1024) {
         const veil = ctx.createLinearGradient(0, 0, w * 0.55, 0);
-        veil.addColorStop(0, bg); veil.addColorStop(0.55, bg.replace('rgb(', 'rgba(').replace(')', ',0.65)')); veil.addColorStop(1, bg.replace('rgb(', 'rgba(').replace(')', ',0)'));
+        const a = (x) => bg.replace('rgb(', 'rgba(').replace(')', `,${x})`);
+        veil.addColorStop(0, a(0.72)); veil.addColorStop(0.6, a(0.4)); veil.addColorStop(1, a(0));
         ctx.fillStyle = veil; ctx.fillRect(0, 0, w * 0.55, h);
       }
     }
     let spawnAt = 0;
     function frame(now) {
       if (!running) return;
-      const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
-      if (now > spawnAt) { spawn(); spawnAt = now + rnd(380, 900); }
+      const dt = Math.min(0.05, (now - (last || now)) / 1000) * SPEED; last = now;
+      if (now > spawnAt) { spawn(); spawnAt = now + rnd(380, 900) / SPEED; }
       draw(dt);
       raf = requestAnimationFrame(frame);
     }
-    function start() { if (running || reduce || document.hidden) return; running = true; last = 0; raf = requestAnimationFrame(frame); }
+    function start() { if (running || document.hidden) return; running = true; last = 0; raf = requestAnimationFrame(frame); }
     function stop() { running = false; cancelAnimationFrame(raf); }
 
     resize();
-    if (reduce) { t = 2.2; for (let i = 0; i < 6; i++) pulses.push({ d: [[1, 0], [-1, 0], [0, -1], [0, 1]][i % 4], s: 60 + i * 70, v: 0 }); draw(0); return; }
     new ResizeObserver(() => resize()).observe(canvas);
     new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop())).observe(canvas);
     document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-    if (window.matchMedia('(pointer: fine)').matches) {
+    if (!reduce && window.matchMedia('(pointer: fine)').matches) {
       host.addEventListener('pointermove', (e) => {
         const r = canvas.getBoundingClientRect();
         const [bx, by] = origin();
@@ -257,7 +262,7 @@
   /* ---------- scroll reveals ----------
      Only elements that start below the fold get the hidden state, so nothing visible
      ever blinks. Items in a group arrive 70 ms apart (capped). */
-  if (!reduce && 'IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window) {
     const groups = [
       '.head > *', '.split__a > :not(ul):not(ol):not(dl)', '.split__b > :not(ul):not(ol):not(dl)',
       '.divisions > *', '.index > li', '.rows > li', '.steps > li', '.groups > li', '.defs > div',
@@ -301,4 +306,11 @@
   } else {
     document.querySelectorAll('[data-draw]').forEach((el) => el.classList.add('in'));
   }
+
+  /* ---------- measurement hooks (only used if analytics consent was given) ---------- */
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="mailto:"], a[href^="tel:"]');
+    if (!a) return;
+    document.dispatchEvent(new CustomEvent('cx:track', { detail: { name: a.href.startsWith('tel:') ? 'click_phone' : 'click_contact_email' } }));
+  });
 })();

@@ -35,6 +35,37 @@ const langs = config.languages.map((l) => l.code);
 const content = Object.fromEntries(langs.map((l) => [l, readJSON(path.join(CONTENT, `${l}.json`))]));
 const manifest = readJSON(path.join(CONTENT, 'images.json')).slots;
 const lockPath = path.join(SRC, 'assets', 'img', 'images.lock.json');
+
+// ---------------------------------------------------------------- optional services (consent)
+// Google Analytics 4 is registered only when a measurement id is configured. Without any
+// optional service the site sets no cookies and shows no banner.
+// CX_GA4_ID=G-... overrides the configured id for a test build (e.g. on staging).
+const ga4Id = (process.env.CX_GA4_ID ?? (config.analytics && config.analytics.ga4Id) ?? '').trim();
+if (ga4Id && !/^G-[A-Z0-9]{4,}$/.test(ga4Id)) throw new Error(`analytics.ga4Id looks wrong: ${ga4Id}`);
+const services = [...config.consent.services];
+if (ga4Id) {
+  services.push({
+    id: 'ga4', category: 'statistics', name: 'Google Analytics 4',
+    provider: 'Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland / Ireland',
+    location: { de: 'EU und USA (Google LLC, EU-U.S. Data Privacy Framework)', en: 'EU and USA (Google LLC, EU-U.S. Data Privacy Framework)' },
+    purpose: {
+      de: 'Statistische Auswertung der Nutzung unserer Website, um unser Angebot zu verbessern.',
+      en: 'Statistical analysis of how our website is used, so we can improve it.',
+    },
+    cookies: ['_ga (2 Jahre / 2 years)', `_ga_${ga4Id.slice(2)} (2 Jahre / 2 years)`],
+    src: '/assets/js/analytics.js', ga4Id,
+  });
+}
+// Content-Security-Policy: first-party only, plus Google's tag and collection hosts when GA4 is on.
+const CSP = [
+  "default-src 'self'",
+  `script-src 'self'${ga4Id ? ' https://www.googletagmanager.com' : ''}`,
+  "style-src 'self'",
+  `img-src 'self' data:${ga4Id ? ' https://*.google-analytics.com https://*.googletagmanager.com' : ''}`,
+  "font-src 'self'",
+  `connect-src 'self'${ga4Id ? ' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com' : ''}`,
+  "form-action 'self'", "frame-ancestors 'none'", "base-uri 'self'", "object-src 'none'", 'upgrade-insecure-requests',
+].join('; ');
 const lock = fs.existsSync(lockPath) ? readJSON(lockPath) : {};
 
 // icons: inline Lucide SVGs (ISC licence), no icon font, no requests
@@ -83,7 +114,18 @@ const TODO = {
   },
 };
 const todos = []; // [page, field]
+// Conditional blocks in legal texts: {{#flag}} ... {{/flag}} is kept only when the flag is true,
+// so the texts describe exactly what this build does.
+const FLAGS = {
+  ga4: !!ga4Id, noga4: !ga4Id,
+  cloudflare: config.hosting.platform !== 'php', php: config.hosting.platform === 'php',
+  vat: !!config.company.vatId, businessId: !!config.company.businessId,
+};
 function resolveTokens(html, lang, pageId) {
+  html = html.replace(/\{\{#(\w+)\}\}([\s\S]*?)\{\{\/\1\}\}/g, (_, flag, inner) => {
+    if (!(flag in FLAGS)) throw new Error(`unknown block {{#${flag}}} in ${pageId}`);
+    return FLAGS[flag] ? inner : '';
+  });
   return html.replace(/\{\{\s*([^}]+?)\s*\}\}/g, (_, expr) => {
     if (expr.startsWith('todo:')) { todos.push([pageId, expr.slice(5)]); return `<mark class="todo" data-todo="note">[${esc(expr.slice(5))}]</mark>`; }
     if (expr.startsWith('url:')) return urlFor(expr.slice(4), lang);
@@ -142,7 +184,7 @@ function makeCtx(lang, key, { is404 = false } = {}) {
       version: config.consent.version,
       privacyUrl: urlFor('privacy', lang),
       text: t.ui.consent,
-      services: config.consent.services.map((s) => ({ ...s, purpose: s.purpose ? s.purpose[lang] : '' })),
+      services: services.map((s) => ({ ...s, purpose: s.purpose ? s.purpose[lang] : '', location: typeof s.location === 'object' ? s.location[lang] : s.location })),
     }),
     creditsHtml: () => {
       if (!used.size) return '';
@@ -155,7 +197,7 @@ function makeCtx(lang, key, { is404 = false } = {}) {
 }
 
 // ---------------------------------------------------------------- build
-const GENERATED = [...langs, 'assets', 'api', 'index.html', '404.html', 'favicon.svg', 'robots.txt', 'sitemap.xml',
+const GENERATED = [...langs, 'assets', 'api', 'index.html', '404.html', 'favicon.svg', 'favicon.png', 'apple-touch-icon.png', 'robots.txt', 'sitemap.xml',
   ...fs.readdirSync(path.join(ROOT, 'public'))];
 for (const g of new Set(GENERATED)) fs.rmSync(path.join(DIST, g), { recursive: true, force: true });
 
@@ -166,7 +208,8 @@ for (const lang of langs) {
     const tpl = templateFor(key);
     if (!pages[tpl]) throw new Error(`no template for ${key}`);
     const r = pages[tpl](c);
-    const ogSlot = r.ogSlot && lock[r.ogSlot] ? `${config.origin}/assets/img/${r.ogSlot}-${[...lock[r.ogSlot].widths].sort((a, b) => a - b).find((w) => w >= 1200) || lock[r.ogSlot].widths[0]}.webp` : '';
+    // social sharing image: the brand card (photos may be WebP, which not every network reads)
+    const ogSlot = `${config.origin}/assets/img/brand/og-image.jpg`;
     const robots = r.robots || (config.noindex.includes(key) ? 'noindex, follow' : '');
     const html = layout(c, { title: r.title, description: r.description, body: r.body, robots, ogImage: ogSlot });
     const out = path.join(DIST, lang, slug(key, lang), 'index.html');
@@ -195,7 +238,7 @@ for (const lang of langs) {
 <meta http-equiv="refresh" content="0; url=/${config.defaultLanguage}/">
 ${alts}
 <link rel="alternate" hreflang="x-default" href="${absUrl('home', config.defaultLanguage)}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
 </head>
 <body>
 <p><a href="/de/">ConsultAxis auf Deutsch</a> · <a href="/en/">ConsultAxis in English</a></p>
@@ -206,10 +249,17 @@ ${alts}
 
 // assets: css, js, fonts, images (icons are inlined above)
 copyDir(path.join(SRC, 'assets'), path.join(DIST, 'assets'), (f) => !f.includes(`${path.sep}icons${path.sep}`) && !f.endsWith('images.lock.json'));
+fs.copyFileSync(path.join(SRC, 'assets', 'img', 'brand', 'favicon-32.png'), path.join(DIST, 'favicon.png'));
+fs.copyFileSync(path.join(SRC, 'assets', 'img', 'brand', 'apple-touch-icon.png'), path.join(DIST, 'apple-touch-icon.png'));
 write(path.join(DIST, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#142B45"/><path d="M8 24 L24 8" stroke="#B69A69" stroke-width="2.2" stroke-linecap="round"/><path d="M16 7 V25 M7 16 H25" stroke="#F4F5F6" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="16" r="2.4" fill="#B69A69"/></svg>`);
 
 // server files
 copyDir(path.join(ROOT, 'public'), DIST);
+// one Content-Security-Policy for both hosting options
+for (const f of ['_headers', '.htaccess']) {
+  const fp = path.join(DIST, f);
+  fs.writeFileSync(fp, fs.readFileSync(fp, 'utf8').replace(/Content-Security-Policy[: ]"?[^\n"]*"?/, (m) => (f === '_headers' ? `Content-Security-Policy: ${CSP}` : `Content-Security-Policy "${CSP}"`)));
+}
 const contactConfig = {
   recipient: config.company.email,
   from: `website@${new URL(config.origin).hostname.replace(/^www\./, '')}`,
@@ -221,6 +271,8 @@ const contactConfig = {
   topics: ['', 'selling', 'buying', 'market', 'documents'],
   topicLabels: { '': '-', ...content.de.pages.contact.form.topics },
 };
+// the Cloudflare Worker (contact form on Workers) imports the same settings
+write(path.join(ROOT, 'worker', 'contact-config.json'), JSON.stringify(contactConfig, null, 2) + '\n');
 write(path.join(DIST, 'api', 'contact-config.php'), `<?php\n// Generated by build.mjs from site.config.mjs. Do not edit here.\nreturn json_decode(${JSON.stringify(JSON.stringify(contactConfig))}, true);\n`);
 
 // sitemap + robots

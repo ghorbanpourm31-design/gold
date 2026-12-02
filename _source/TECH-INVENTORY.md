@@ -1,9 +1,12 @@
 # ConsultAxis website: technology, service and cookie inventory
 
+> **Update 2 December 2026 (growth brief).** Hosting is Cloudflare Workers (static assets + one Worker for `/api/contact`). The contact form now sends via **Cloudflare Email Routing** (no PHP). A self-hosted consent manager and **Google Analytics 4 (Consent Mode v2, basic)** are built in; GA4 is inactive until `analytics.ga4Id` is set. When active, add to the lists below: Google Ireland Limited (GA4, processor, possible transfer to Google LLC/USA under the EU-U.S. DPF), cookies `_ga` and `_ga_<ID>` (2 years, only after consent), and the local-storage entry `cx-consent` (consent record, necessary). Workers Logs are not enabled. See `GROWTH-BRIEF-RESPONSE.md`.
+
+
 Prepared for the legal review of the Imprint and Privacy Policy (legal brief, sections 5, 7, 14 and 16).
 It describes the website **as built in this repository**. Each item was checked in a real browser (Chromium) and on a local PHP server. If anything is added later (analytics, maps, video, newsletter, booking, chat or CRM), update this file and the Privacy Policy **before** it goes live.
 
-Status: 11 November 2026 (updated for the redesign brief) · Build: `consultaxis/` · Languages: German (primary), English
+Status: 2 December 2026 (growth brief: Cloudflare Worker form, consent banner, GA4 ready); previously 11 November 2026 (updated for the redesign brief) · Build: `consultaxis/` · Languages: German (primary), English
 
 > **Staging finding (redesign brief, section 9):** the staging copy at `consultaxis.ghorbanpourm31.workers.dev` runs on **Cloudflare Workers**. Two consequences:
 > 1. Cloudflare (a US-based CDN, proxy and edge host) then processes every visitor's IP address and request data. If production stays on Cloudflare, the Privacy Policy must name Cloudflare, Inc. as host and processor, with the EU–US transfer basis (Data Privacy Framework / Standard Contractual Clauses), and a DPA must be in place.

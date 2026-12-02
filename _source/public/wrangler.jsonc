@@ -1,13 +1,20 @@
-// Cloudflare Workers (static assets): deploys the repository root as the website.
-// _source/ and documentation are excluded by .assetsignore.
-// Note: Workers do not run PHP, so /api/contact.php (the contact form) needs a PHP host;
-// see _source/TECH-INVENTORY.md.
+// Cloudflare Workers: serves the repository root as static assets and runs the contact
+// form (/api/contact) in _source/worker/index.js. _source/ and documentation are not
+// published (.assetsignore). The worker is bundled from _source at deploy time.
 {
   "name": "consultaxis",
+  "main": "_source/worker/index.js",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
-  }
+  },
+  // Cloudflare Email Routing must be enabled for consultaxis.de and info@consultaxis.de
+  // verified as a destination address, otherwise the form answers with its error message.
+  "send_email": [
+    { "name": "SEND_EMAIL", "destination_address": "info@consultaxis.de" }
+  ]
 }

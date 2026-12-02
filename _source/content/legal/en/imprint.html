@@ -23,11 +23,11 @@
   <dt>Registration number</dt><dd>{{company.registerNumber}}</dd>
 </dl>
 
-<h2>Tax information</h2>
-<dl class="dl">
-  <dt>VAT identification number pursuant to Section 27a German VAT Act</dt><dd>{{company.vatId}}</dd>
-  <dt>Business identification number (W-IdNr.)</dt><dd>{{company.businessId}}</dd>
-</dl>
+{{#vat}}<h2>VAT identification number</h2>
+<p>VAT identification number pursuant to Section 27a German VAT Act: {{company.vatId}}</p>{{/vat}}
+{{#businessId}}<h2>Business identification number (W-IdNr.)</h2>
+<p>{{company.businessId}}</p>{{/businessId}}
+
 
 <h2>Consumer dispute resolution</h2>
 <p>{{todo:Complete only if required under Section 36 VSBG (depends among other things on the number of employees on 31 December of the previous year and on whether consumers are addressed). Do not link to the discontinued EU Online Dispute Resolution platform. Otherwise remove this section.}}</p>
