@@ -1,0 +1,93 @@
+<h2>1. Verantwortlicher</h2>
+<p>Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:</p>
+<address>
+{{company.name}}<br>
+{{company.street}}<br>
+{{company.postcode}} {{company.city}}, {{company.country}}<br>
+Vertreten durch den Geschäftsführer {{company.managingDirectors}}<br>
+E-Mail: <a href="mailto:{{company.email}}">{{company.email}}</a><br>
+Telefon: {{company.phone}}
+</address>
+
+<h2>2. Datenschutzbeauftragter</h2>
+<p>{{todo:Nur angeben, wenn ein Datenschutzbeauftragter benannt werden muss (Art. 37 DSGVO, § 38 BDSG) oder freiwillig benannt wurde; dann Name bzw. Kontaktdaten eintragen. Andernfalls Abschnitt entfernen.}}</p>
+
+<h2>3. Überblick</h2>
+<p>Personenbezogene Daten verarbeiten wir auf dieser Website nur, soweit dies technisch erforderlich ist, Sie uns Daten mitteilen oder Sie eingewilligt haben. Im Einzelnen:</p>
+<ul>
+  <li>beim Aufruf der Website (Abschnitt 4),</li>
+  <li>wenn Sie uns über das Kontaktformular schreiben (Abschnitt 5) oder per E-Mail bzw. Telefon kontaktieren (Abschnitt 6),</li>
+  {{#ga4}}<li>zur Speicherung Ihrer Cookie-Auswahl (Abschnitt 7),</li>{{/ga4}}
+  {{#ga4}}<li>nur mit Ihrer Einwilligung: zur statistischen Auswertung mit Google Analytics (Abschnitt 8).</li>{{/ga4}}
+</ul>
+<p>Schriftarten, Bilder, Symbole und Skripte werden von unserem eigenen Webauftritt ausgeliefert; es werden keine Google Fonts, keine Karten, Videos oder Social-Media-Inhalte eingebunden.</p>
+
+{{#cloudflare}}
+<h2>4. Hosting und Auslieferung über Cloudflare</h2>
+<p>Diese Website wird über Cloudflare Workers betrieben, einen Dienst der {{hosting.provider}} („Cloudflare“). Cloudflare liefert die Seiten aus, schützt die Website vor Angriffen und führt das Programm aus, das Anfragen aus dem Kontaktformular weiterleitet. Die Auslieferung erfolgt aus {{hosting.serverLocation}}.</p>
+<p>Beim Aufruf der Website werden technisch bedingt folgende Daten verarbeitet: IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse, übertragene Datenmenge, HTTP-Statuscode, Referrer-URL (falls übermittelt) sowie Browser- und Betriebssysteminformationen.</p>
+<p><strong>Zweck:</strong> Auslieferung der Website, Stabilität, Sicherheit und Abwehr von Angriffen. <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in der sicheren und zuverlässigen Bereitstellung der Website.</p>
+<p><strong>Speicherdauer:</strong> {{todo:Im Cloudflare-Konto prüfen, ob und wie lange Protokolle gespeichert werden (z. B. Workers Logs, Logpush, Analytics), und hier angeben. Workers Logs sind für diese Website nicht aktiviert.}}</p>
+<p><strong>Auftragsverarbeitung und Drittlandübermittlung:</strong> Cloudflare verarbeitet die Daten in unserem Auftrag auf Grundlage des Data Processing Addendum von Cloudflare (Art. 28 DSGVO). Cloudflare, Inc. hat ihren Sitz in den USA und ist nach dem EU-U.S. Data Privacy Framework zertifiziert (Angemessenheitsbeschluss der EU-Kommission, Art. 45 DSGVO); ergänzend gelten die Standardvertragsklauseln der EU-Kommission. {{todo:Abschluss des Cloudflare DPA im Konto bestätigen.}}</p>
+{{/cloudflare}}
+{{#php}}
+<h2>4. Hosting und Server-Logfiles</h2>
+<p>Diese Website wird bei {{hosting.provider}} gehostet; Serverstandort: {{hosting.serverLocation}}. Beim Aufruf werden IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse, Datenmenge, Statuscode, Referrer sowie Browser- und Betriebssysteminformationen verarbeitet, um die Website sicher bereitzustellen (Art. 6 Abs. 1 lit. f DSGVO). Logfiles werden nach {{hosting.logRetentionDays}} Tagen gelöscht. Der Anbieter ist als Auftragsverarbeiter tätig (Art. 28 DSGVO).</p>
+{{/php}}
+
+<h2>5. Kontaktformular</h2>
+<p>Wenn Sie uns über das Kontaktformular schreiben, verarbeiten wir Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht (Pflichtangaben) sowie, falls angegeben, Ihr Unternehmen, Ihre Telefonnummer, den gewählten Beratungsbereich und bei Immobilienanfragen das Thema (Verkauf, Kauf, Marktanalyse oder Sichtung von Unterlagen).</p>
+<p><strong>Zweck:</strong> Bearbeitung Ihrer Anfrage und Kontaktaufnahme dazu.</p>
+<p><strong>Rechtsgrundlage:</strong> Je nach Inhalt Ihrer Anfrage Art. 6 Abs. 1 lit. b DSGVO (Durchführung vorvertraglicher Maßnahmen, z. B. Anfrage eines Erstgesprächs oder Angebots) oder Art. 6 Abs. 1 lit. f DSGVO (unser berechtigtes Interesse an der Beantwortung sonstiger Anfragen, z. B. zu einer Partnerschaft). Für das Absenden einer Anfrage ist keine Einwilligung in Cookies oder Analyse erforderlich.</p>
+{{#cloudflare}}<p><strong>Ablauf:</strong> Das Formular wird verschlüsselt (HTTPS) an unser Programm bei Cloudflare übermittelt. Es prüft die Angaben und versendet sie über Cloudflare Email Routing als E-Mail an {{company.email}}. Die Anfrage wird dabei nicht in einer Datenbank gespeichert. Wir setzen keine Formulardienste, CAPTCHA-Dienste oder CRM-Systeme von Drittanbietern ein. {{todo:Falls künftig ein CRM oder eine Datenbank genutzt wird, Anbieter, Speicherort und Zugriff hier beschreiben.}}</p>{{/cloudflare}}
+{{#php}}<p><strong>Ablauf:</strong> Das Formular wird verschlüsselt (HTTPS) an unseren Webserver übermittelt, dort geprüft und als E-Mail an {{company.email}} gesendet. Die Anfrage wird nicht in einer Datenbank gespeichert. Wir setzen keine Formulardienste, CAPTCHA-Dienste oder CRM-Systeme von Drittanbietern ein.</p>{{/php}}
+<p><strong>Schutz vor Spam:</strong> Ein für Menschen nicht sichtbares Feld und ein Zeitstempel erkennen automatisierte Einsendungen. Dabei werden keine zusätzlichen personenbezogenen Daten erhoben und keine Cookies gesetzt.</p>
+<p><strong>Pflichtangaben:</strong> Ohne die Pflichtangaben können wir Ihre Anfrage nicht bearbeiten; eine gesetzliche oder vertragliche Pflicht zur Angabe besteht nicht. Alternativ erreichen Sie uns per E-Mail oder Telefon.</p>
+<p><strong>Zugriff und Speicherdauer:</strong> Auf Anfragen haben nur die mit der Bearbeitung betrauten Personen bei ConsultAxis Zugriff. {{todo:Löschfrist festlegen, z. B.: Anfragen, aus denen kein Auftrag entsteht, löschen wir spätestens X Monate nach Abschluss der Kommunikation; im Übrigen gelten die gesetzlichen Aufbewahrungsfristen.}}</p>
+
+<h2>6. Kontakt per E-Mail oder Telefon</h2>
+<p>Wenn Sie uns per E-Mail oder telefonisch kontaktieren, verarbeiten wir Ihre Kontaktdaten und den Inhalt Ihrer Nachricht zur Bearbeitung Ihres Anliegens; es gelten die Rechtsgrundlagen und Fristen aus Abschnitt 5.</p>
+<p>Das Postfach {{company.email}} wird bei {{mail.provider}} betrieben (Verarbeitungsort: {{mail.location}}). Der Anbieter ist als Auftragsverarbeiter für uns tätig (Art. 28 DSGVO). Auch Anfragen aus dem Kontaktformular gehen in diesem Postfach ein.</p>
+
+<h2>7. Cookies, lokaler Speicher und Einwilligungsverwaltung</h2>
+{{#ga4}}
+<p>Technologien, die nicht unbedingt erforderlich sind, setzen wir nur mit Ihrer Einwilligung ein (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO). Beim ersten Besuch können Sie im Hinweis „Ihre Privatsphäre ist uns wichtig.“ alle optionalen Technologien akzeptieren, alle ablehnen oder unter „Einstellungen“ einzeln auswählen. Keine Kategorie ist vorausgewählt.</p>
+<p>Ihre Auswahl speichern wir in Ihrem Browser (Local Storage, Eintrag „cx-consent“) zusammen mit der Version dieser Einstellungen und dem Zeitpunkt. Diese Speicherung ist erforderlich, um Ihre Entscheidung zu beachten (§ 25 Abs. 2 Nr. 2 TDDDG; Art. 6 Abs. 1 lit. c DSGVO i. V. m. Art. 7 Abs. 1 DSGVO). Die Einwilligungsverwaltung ist Teil unserer Website; es wird kein externer Dienst genutzt.</p>
+<p>Über den Link „Cookie-Einstellungen“ am Ende jeder Seite können Sie Ihre Auswahl jederzeit ändern oder widerrufen; beim Widerruf werden die Analyse-Cookies gelöscht.</p>
+<table>
+  <tr><th>Name</th><th>Art</th><th>Zweck</th><th>Anbieter</th><th>Dauer</th></tr>
+  <tr><td>cx-consent</td><td>Local Storage</td><td>Speichert Ihre Cookie-Auswahl (notwendig)</td><td>ConsultAxis</td><td>bis zum Widerruf bzw. bis zur nächsten Änderung dieser Einstellungen</td></tr>
+  <tr><td>_ga</td><td>Cookie</td><td>Unterscheidung von Nutzern für die Statistik (nur nach Einwilligung)</td><td>Google</td><td>2 Jahre</td></tr>
+  <tr><td>_ga_{{analytics.ga4Id}}</td><td>Cookie</td><td>Speicherung des Sitzungsstatus für die Statistik (nur nach Einwilligung)</td><td>Google</td><td>2 Jahre</td></tr>
+</table>
+{{/ga4}}
+{{#noga4}}
+<p>Diese Website setzt derzeit keine Cookies und nutzt keinen lokalen Speicher. Es werden keine Analyse-, Tracking- oder Marketingwerkzeuge eingesetzt; eine Einwilligung ist daher derzeit nicht erforderlich. Sollten wir künftig optionale Dienste wie Google Analytics einsetzen, werden diese erst nach Ihrer Einwilligung aktiviert, und diese Datenschutzerklärung wird vorher ergänzt. Den aktuellen Stand sehen Sie jederzeit über „Cookie-Einstellungen“ am Ende jeder Seite.</p>
+{{/noga4}}
+
+{{#ga4}}
+<h2>8. Google Analytics 4 (nur mit Einwilligung)</h2>
+<p>Mit Ihrer Einwilligung nutzen wir Google Analytics 4, einen Webanalysedienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland („Google“). Google Analytics hilft uns, die Nutzung unserer Website statistisch auszuwerten und unser Angebot zu verbessern. Es dient nicht dazu, einzelne Besucher zu identifizieren.</p>
+<p><strong>Verarbeitete Daten:</strong> Informationen zu Ihrem Gerät und Browser, aufgerufene Seiten, Verweildauer, ungefährer Standort (aus der IP-Adresse abgeleitet; die IP-Adresse selbst wird von Google Analytics 4 nach Angaben von Google nicht gespeichert) sowie folgende Ereignisse: Seitenaufruf, Klick auf die E-Mail-Adresse, Klick auf die Telefonnummer, Beginn und Absenden des Kontaktformulars (nur mit dem gewählten Bereich, ohne Inhalte). Namen, E-Mail-Adressen, Telefonnummern oder Nachrichtentexte werden nicht an Google übermittelt. Google-Signale und Werbefunktionen sind deaktiviert.</p>
+<p><strong>Technik:</strong> Wir nutzen den Google Consent Mode v2 in der Basis-Variante: Die Google-Skripte werden erst geladen, nachdem Sie der Kategorie „Analyse“ zugestimmt haben. Werbebezogene Signale (ad_storage, ad_user_data, ad_personalization) bleiben stets abgelehnt.</p>
+<p><strong>Rechtsgrundlage:</strong> Ihre Einwilligung (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO), die Sie jederzeit über „Cookie-Einstellungen“ widerrufen können.</p>
+<p><strong>Speicherdauer:</strong> Die Aufbewahrung der Analysedaten ist auf {{analytics.retentionMonths}} Monate eingestellt; die Cookies sind höchstens 2 Jahre gültig.</p>
+<p><strong>Empfänger und Drittlandübermittlung:</strong> Google verarbeitet die Daten als Auftragsverarbeiter auf Grundlage der Google-Bedingungen zur Auftragsdatenverarbeitung. Eine Übermittlung an die Google LLC in den USA ist möglich; Google LLC ist nach dem EU-U.S. Data Privacy Framework zertifiziert (Art. 45 DSGVO), ergänzend gelten Standardvertragsklauseln. {{todo:Abschluss der Google-Bedingungen zur Datenverarbeitung im GA4-Konto bestätigen.}}</p>
+{{/ga4}}
+
+<h2>{{#ga4}}9{{/ga4}}{{#noga4}}8{{/noga4}}. Empfänger</h2>
+<p>Personenbezogene Daten erhalten nur die mit der Bearbeitung betrauten Personen bei ConsultAxis sowie unsere Auftragsverarbeiter: {{#cloudflare}}Cloudflare (Hosting und Formularversand){{/cloudflare}}{{#php}}unser Hostinganbieter{{/php}}, der Anbieter unseres E-Mail-Postfachs{{#ga4}} und, nur mit Ihrer Einwilligung, Google (Analyse){{/ga4}}. An sonstige Dritte, etwa an einen Partner, geben wir Ihre Daten nur weiter, wenn Sie eingewilligt haben oder wir gesetzlich dazu verpflichtet sind.</p>
+
+<h2>{{#ga4}}10{{/ga4}}{{#noga4}}9{{/noga4}}. Ihre Rechte</h2>
+<p>Sie haben nach Maßgabe der gesetzlichen Voraussetzungen das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20 DSGVO).</p>
+<p><strong>Widerspruchsrecht (Art. 21 DSGVO):</strong> Soweit wir Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO verarbeiten, können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen.</p>
+<p><strong>Widerruf:</strong> Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen, für Analyse-Technologien über „Cookie-Einstellungen“. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung bleibt unberührt.</p>
+<p><strong>Beschwerderecht:</strong> Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO). Für uns zuständig ist der Hessische Beauftragte für Datenschutz und Informationsfreiheit (datenschutz.hessen.de).</p>
+<p>Zur Ausübung Ihrer Rechte genügt eine Nachricht an <a href="mailto:{{company.email}}">{{company.email}}</a>.</p>
+
+<h2>{{#ga4}}11{{/ga4}}{{#noga4}}10{{/noga4}}. Automatisierte Entscheidungen und Datensicherheit</h2>
+<p>Eine automatisierte Entscheidungsfindung einschließlich Profiling im Sinne von Art. 22 DSGVO findet nicht statt. Die Übertragung erfolgt verschlüsselt (TLS); Zugriff auf Anfragen haben nur berechtigte Personen.</p>
+
+<h2>{{#ga4}}12{{/ga4}}{{#noga4}}11{{/noga4}}. Änderungen</h2>
+<p>Wir passen diese Datenschutzerklärung an, wenn sich die Funktionen der Website oder die eingesetzten Dienstleister ändern. Es gilt die jeweils hier veröffentlichte Fassung.</p>
+<p>Stand: {{date}}</p>

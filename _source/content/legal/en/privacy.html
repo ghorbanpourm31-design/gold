@@ -1,0 +1,95 @@
+<p>This English translation is provided for information. In case of any discrepancy, the German version of the Privacy Policy (Datenschutzerklärung) prevails.</p>
+
+<h2>1. Controller</h2>
+<p>The controller responsible for data processing on this website within the meaning of the General Data Protection Regulation (GDPR) is:</p>
+<address>
+{{company.name}}<br>
+{{company.street}}<br>
+{{company.postcode}} {{company.city}}, {{company.country}}<br>
+Represented by the managing director {{company.managingDirectors}}<br>
+Email: <a href="mailto:{{company.email}}">{{company.email}}</a><br>
+Telephone: {{company.phone}}
+</address>
+
+<h2>2. Data Protection Officer</h2>
+<p>{{todo:State only if a Data Protection Officer must be appointed (Art. 37 GDPR, Section 38 BDSG) or has been appointed voluntarily, with name or contact details. Otherwise remove this section.}}</p>
+
+<h2>3. Overview</h2>
+<p>We process personal data on this website only where technically necessary, where you provide it to us, or where you have given consent. In detail:</p>
+<ul>
+  <li>when you visit the website (section 4),</li>
+  <li>when you write to us using the contact form (section 5) or contact us by email or telephone (section 6),</li>
+  {{#ga4}}<li>to store your cookie choice (section 7),</li>{{/ga4}}
+  {{#ga4}}<li>only with your consent: for statistical analysis with Google Analytics (section 8).</li>{{/ga4}}
+</ul>
+<p>Fonts, images, icons and scripts are delivered by our own website; no Google Fonts, maps, videos or social media content are embedded.</p>
+
+{{#cloudflare}}
+<h2>4. Hosting and delivery via Cloudflare</h2>
+<p>This website runs on Cloudflare Workers, a service of {{hosting.provider}} ("Cloudflare"). Cloudflare delivers the pages, protects the website against attacks and runs the program that forwards contact-form enquiries. Pages are delivered from {{hosting.serverLocation}}.</p>
+<p>When you visit the website, the following data is processed for technical reasons: IP address, date and time, requested address, amount of data transferred, HTTP status code, referrer URL (if transmitted) and browser and operating system information.</p>
+<p><strong>Purpose:</strong> delivering the website, stability, security and defence against attacks. <strong>Legal basis:</strong> Art. 6(1)(f) GDPR; our legitimate interest is the secure and reliable provision of the website.</p>
+<p><strong>Retention:</strong> {{todo:Check in the Cloudflare account whether and for how long logs are kept (e.g. Workers Logs, Logpush, Analytics) and state it here. Workers Logs are not enabled for this website.}}</p>
+<p><strong>Processing on our behalf and international transfers:</strong> Cloudflare processes the data on our behalf under Cloudflare's Data Processing Addendum (Art. 28 GDPR). Cloudflare, Inc. is based in the USA and certified under the EU-U.S. Data Privacy Framework (adequacy decision of the European Commission, Art. 45 GDPR); the European Commission's Standard Contractual Clauses apply in addition. {{todo:Confirm that the Cloudflare DPA has been accepted in the account.}}</p>
+{{/cloudflare}}
+{{#php}}
+<h2>4. Hosting and server log files</h2>
+<p>This website is hosted by {{hosting.provider}}; server location: {{hosting.serverLocation}}. When you visit it, the IP address, date and time, requested address, amount of data, status code, referrer and browser and operating system information are processed to provide the website securely (Art. 6(1)(f) GDPR). Log files are deleted after {{hosting.logRetentionDays}} days. The provider acts as a processor (Art. 28 GDPR).</p>
+{{/php}}
+
+<h2>5. Contact form</h2>
+<p>When you write to us using the contact form, we process your name, email address and message (required) and, if provided, your company, telephone number, the selected consulting area and, for property enquiries, the topic (selling, buying, market analysis or document review).</p>
+<p><strong>Purpose:</strong> handling your enquiry and contacting you about it.</p>
+<p><strong>Legal basis:</strong> depending on the content of your enquiry, Art. 6(1)(b) GDPR (pre-contractual steps, e.g. a request for an initial consultation or a quotation) or Art. 6(1)(f) GDPR (our legitimate interest in answering other enquiries, e.g. about a partnership). Consent to cookies or analytics is not required to send an enquiry.</p>
+{{#cloudflare}}<p><strong>How it works:</strong> the form is transmitted in encrypted form (HTTPS) to our program at Cloudflare. It checks the entries and sends them by email to {{company.email}} via Cloudflare Email Routing. The enquiry is not stored in a database. We do not use third-party form services, CAPTCHA services or CRM systems. {{todo:If a CRM or database is used in future, describe the provider, storage location and access here.}}</p>{{/cloudflare}}
+{{#php}}<p><strong>How it works:</strong> the form is transmitted in encrypted form (HTTPS) to our web server, checked there and sent by email to {{company.email}}. The enquiry is not stored in a database. We do not use third-party form services, CAPTCHA services or CRM systems.</p>{{/php}}
+<p><strong>Spam protection:</strong> a field invisible to people and a timestamp recognise automated submissions. No additional personal data is collected and no cookies are set for this.</p>
+<p><strong>Required fields:</strong> without the required details we cannot handle your enquiry; there is no legal or contractual obligation to provide them. Alternatively, you can reach us by email or telephone.</p>
+<p><strong>Access and retention:</strong> only the people at ConsultAxis who handle enquiries have access to them. {{todo:Define the deletion period, e.g.: enquiries that do not lead to an engagement are deleted no later than X months after the communication ends; statutory retention periods apply otherwise.}}</p>
+
+<h2>6. Contact by email or telephone</h2>
+<p>When you contact us by email or telephone, we process your contact details and the content of your message to handle your request; the legal bases and periods in section 5 apply.</p>
+<p>The mailbox {{company.email}} is operated by {{mail.provider}} (processing location: {{mail.location}}). The provider acts as our processor (Art. 28 GDPR). Contact-form enquiries are also received in this mailbox.</p>
+
+<h2>7. Cookies, local storage and consent management</h2>
+{{#ga4}}
+<p>We only use technologies that are not strictly necessary with your consent (Section 25(1) TDDDG, Art. 6(1)(a) GDPR). On your first visit, the notice "Your privacy matters to us." lets you accept all optional technologies, reject all of them, or choose individually under "Settings". No category is preselected.</p>
+<p>We store your choice in your browser (local storage, entry "cx-consent") together with the version of these settings and the time. This storage is necessary to respect your decision (Section 25(2) no. 2 TDDDG; Art. 6(1)(c) in conjunction with Art. 7(1) GDPR). The consent management is part of our website; no external service is used.</p>
+<p>Using the "Cookie settings" link at the bottom of every page, you can change or withdraw your choice at any time; on withdrawal, the analytics cookies are deleted.</p>
+<table>
+  <tr><th>Name</th><th>Type</th><th>Purpose</th><th>Provider</th><th>Duration</th></tr>
+  <tr><td>cx-consent</td><td>Local storage</td><td>Stores your cookie choice (necessary)</td><td>ConsultAxis</td><td>until withdrawn or until these settings change</td></tr>
+  <tr><td>_ga</td><td>Cookie</td><td>Distinguishes users for statistics (only after consent)</td><td>Google</td><td>2 years</td></tr>
+  <tr><td>_ga_{{analytics.ga4Id}}</td><td>Cookie</td><td>Keeps the session state for statistics (only after consent)</td><td>Google</td><td>2 years</td></tr>
+</table>
+{{/ga4}}
+{{#noga4}}
+<p>This website currently sets no cookies and uses no local storage. No analytics, tracking or marketing tools are used, so consent is currently not required. Should we use optional services such as Google Analytics in future, they will only be activated after your consent, and this Privacy Policy will be updated beforehand. You can see the current status at any time via "Cookie settings" at the bottom of every page.</p>
+{{/noga4}}
+
+{{#ga4}}
+<h2>8. Google Analytics 4 (only with consent)</h2>
+<p>With your consent, we use Google Analytics 4, a web analytics service of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland ("Google"). Google Analytics helps us analyse the use of our website statistically and improve our services. It is not used to identify individual visitors.</p>
+<p><strong>Data processed:</strong> information about your device and browser, pages viewed, time spent, approximate location (derived from the IP address; according to Google, Google Analytics 4 does not store the IP address itself) and the following events: page view, click on the email address, click on the telephone number, starting and submitting the contact form (only with the selected area, without contents). Names, email addresses, telephone numbers or message texts are not sent to Google. Google signals and advertising features are disabled.</p>
+<p><strong>Technology:</strong> we use Google Consent Mode v2 in its basic implementation: Google's scripts are only loaded after you have consented to the "Analytics" category. Advertising-related signals (ad_storage, ad_user_data, ad_personalization) always remain denied.</p>
+<p><strong>Legal basis:</strong> your consent (Section 25(1) TDDDG, Art. 6(1)(a) GDPR), which you can withdraw at any time via "Cookie settings".</p>
+<p><strong>Retention:</strong> analytics data retention is set to {{analytics.retentionMonths}} months; the cookies are valid for at most 2 years.</p>
+<p><strong>Recipients and international transfers:</strong> Google processes the data as a processor under Google's data processing terms. A transfer to Google LLC in the USA is possible; Google LLC is certified under the EU-U.S. Data Privacy Framework (Art. 45 GDPR), and Standard Contractual Clauses apply in addition. {{todo:Confirm that Google's data processing terms have been accepted in the GA4 account.}}</p>
+{{/ga4}}
+
+<h2>{{#ga4}}9{{/ga4}}{{#noga4}}8{{/noga4}}. Recipients</h2>
+<p>Personal data is received only by the people at ConsultAxis who handle it and by our processors: {{#cloudflare}}Cloudflare (hosting and sending the form){{/cloudflare}}{{#php}}our hosting provider{{/php}}, the provider of our mailbox{{#ga4}} and, only with your consent, Google (analytics){{/ga4}}. We only pass your data on to other third parties, for example a partner, if you have consented or we are legally obliged to do so.</p>
+
+<h2>{{#ga4}}10{{/ga4}}{{#noga4}}9{{/noga4}}. Your rights</h2>
+<p>Subject to the legal requirements, you have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18) and data portability (Art. 20 GDPR).</p>
+<p><strong>Right to object (Art. 21 GDPR):</strong> where we process data on the basis of Art. 6(1)(f) GDPR, you may object at any time on grounds relating to your particular situation.</p>
+<p><strong>Withdrawal:</strong> you may withdraw consent at any time with effect for the future, for analytics technologies via "Cookie settings". The lawfulness of processing before the withdrawal remains unaffected.</p>
+<p><strong>Right to lodge a complaint:</strong> you may lodge a complaint with a data protection supervisory authority (Art. 77 GDPR). The authority competent for us is the Hessian Commissioner for Data Protection and Freedom of Information (datenschutz.hessen.de).</p>
+<p>To exercise your rights, simply write to <a href="mailto:{{company.email}}">{{company.email}}</a>.</p>
+
+<h2>{{#ga4}}11{{/ga4}}{{#noga4}}10{{/noga4}}. Automated decisions and data security</h2>
+<p>No automated decision-making, including profiling within the meaning of Art. 22 GDPR, takes place. Transmission is encrypted (TLS); only authorised people have access to enquiries.</p>
+
+<h2>{{#ga4}}12{{/ga4}}{{#noga4}}11{{/noga4}}. Changes</h2>
+<p>We update this Privacy Policy when the functions of the website or the service providers we use change. The version published here applies.</p>
+<p>Last updated: {{date}}</p>
