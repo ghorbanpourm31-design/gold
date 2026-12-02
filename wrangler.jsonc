@@ -2,7 +2,7 @@
 // form (/api/contact) in _source/worker/index.js. _source/ and documentation are not
 // published (.assetsignore). The worker is bundled from _source at deploy time.
 {
-  "name": "consultaxis",
+  "name": "gold", // must match the Worker connected to this repository in Cloudflare (Workers Builds)
   "main": "_source/worker/index.js",
   "compatibility_date": "2026-11-01",
   "assets": {
@@ -12,9 +12,10 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
-  // Cloudflare Email Routing must be enabled for consultaxis.de and info@consultaxis.de
-  // verified as a destination address, otherwise the form answers with its error message.
-  "send_email": [
-    { "name": "SEND_EMAIL", "destination_address": "info@consultaxis.de" }
-  ]
+  // Contact form email: enable Cloudflare Email Routing for consultaxis.de, verify
+  // info@consultaxis.de as destination address, then remove the // below and redeploy.
+  // Until then the form answers with its error message and the email address.
+  // "send_email": [
+  //   { "name": "SEND_EMAIL", "destination_address": "info@consultaxis.de" }
+  // ]
 }
